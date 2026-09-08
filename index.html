@@ -331,6 +331,46 @@
         text-align: right;
       }
 
+      .observatory {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.7fr);
+        gap: 28px;
+        margin-top: 64px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--white);
+        padding: 30px;
+      }
+
+      .observatory .project-meta {
+        margin-bottom: 12px;
+      }
+
+      .observatory p {
+        max-width: 700px;
+        font-size: 0.98rem;
+      }
+
+      .observatory-note {
+        align-self: start;
+        border-left: 4px solid var(--teal);
+        border-radius: 0 10px 10px 0;
+        background: #eef8f6;
+        padding: 16px 18px;
+      }
+
+      .observatory-note strong {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--navy);
+      }
+
+      .observatory-note a {
+        color: var(--teal-dark);
+        font-weight: 750;
+        text-underline-offset: 0.18em;
+      }
+
       .projects {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -390,6 +430,10 @@
           padding: 30px;
         }
 
+        .observatory {
+          grid-template-columns: 1fr;
+        }
+
         .deployments {
           grid-template-columns: repeat(2, 1fr);
         }
@@ -409,6 +453,11 @@
         }
 
         .featured-copy {
+          padding: 24px;
+        }
+
+        .observatory {
+          margin-top: 48px;
           padding: 24px;
         }
 
@@ -509,6 +558,28 @@
             West of England Combined Authority
           </a>
         </nav>
+      </section>
+
+      <section class="observatory" aria-labelledby="observatory-title">
+        <div>
+          <span class="project-meta">New interactive map</span>
+          <h2 id="observatory-title">West of England Road Collision Observatory</h2>
+          <p>
+            Explore reported injury collisions across Bristol, Bath &amp; North East
+            Somerset, South Gloucestershire and North Somerset from 2020–24. This
+            is an exploratory view of where collisions are concentrated, rather than
+            an exposure-adjusted measure of risk.
+          </p>
+          <a class="project-link" href="/weca-collision-map/">
+            Open the collision observatory
+          </a>
+        </div>
+        <aside class="observatory-note" aria-label="Collision observatory source">
+          <strong>Open source project</strong>
+          <a href="https://github.com/awjreynolds/weca-collision-map">
+            View the source repository
+          </a>
+        </aside>
       </section>
 
       <section aria-labelledby="other-projects">
