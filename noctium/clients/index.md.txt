@@ -1,0 +1,20 @@
+# Native, web and mobile
+
+Choose a host for the operation you want to reproduce. Check the version, device, artifact identity and proof parameters in each linked guide before using a result.
+
+## Prepare a native call
+
+Start with the [native toolchain](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-toolchain.md) and [artifact roles](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/portable-artifacts.md). Follow the [Rust client](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-client.md) through preparation, proof generation and submission in an isolated development environment. For another language, review the [C and C++ ABI](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-client-abi.md). A locally checked proof alone gives no evidence of ledger finalization.
+
+## Choose a client
+
+| Host | Evidence and limits |
+| --- | --- |
+| Rust | [Native proof API](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-proof-api.md) and [client replay](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-client.md). Check the specific target and receipt. |
+| Browser | [TypeScript and WebAssembly guide](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/web-witness-sdk.md). Separate worker proof checks from the [recorded localnet run](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/web-localnet-receipt.json). |
+| Swift | [Swift SDK](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/swift-witness-sdk.md) and [K7 comparison](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/rust-swift-k7-statement-receipt.json). Use the stated host and profile. |
+| Android | [Kotlin SDK](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/android-witness-sdk.md) and [Android/Rust comparison](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/android-rust-k7-replay-1663.md). The [qualification](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/android-1598-qualification.md) covers an ARM64 emulator. A physical device and finalized claim still need evidence. |
+
+## Before relying on a receipt
+
+Record the exact signed operation, public statement, verifier identity and starting state. Preserve a replayable ledger archive. The [receipt follow-up](https://github.com/awjreynolds/noctium/issues/2665) illustrates why checking one final state leaves gaps. Keep wallet secrets and private witness data outside the public evidence.

@@ -1,0 +1,18 @@
+# Coming from Compact
+
+Use Noctium when you want to state and check a property in Lean beside a Midnight contract. Plan a manual port. This guide provides no automatic Compact importer or equivalence guarantee.
+
+## Port a single operation
+
+1. Record public inputs, private inputs, state before and after a call, and rejected cases in your Compact implementation.
+2. Express the relation and ledger effects in Lean. Start with [the bounded sum](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/BoundedScalars.lean) and [visibility rules](https://awjreynolds.github.io/noctium/language/).
+3. Replay matching inputs in both implementations. Include boundary values and changed disclosures. Write a specification separately and inspect its assumptions.
+4. [Review the compiled operation](https://awjreynolds.github.io/noctium/audit/). Matching examples establish only those cases.
+
+## Check the version and encoding
+
+The [comparison](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/compatibility/comparison.md) pins Compact 0.36.1 and the selected Ledger 9 / ZKIR 3.2.1 path. The [220-capability inventory](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/compatibility/native-220.md) records scoped acceptance. A feature count gives no measure of compiler proof coverage.
+
+For example, the native opaque byte codec appends a terminator to nonempty values. The [Compact reference](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/tests/compact/opaque-module-cells.mjs) checks the raw and encoded hashes separately. The [native test](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/runtime/tests/opaque_module_cells.rs) expects the encoded hash. Read the [storage limits](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/opaque-byte-map.md) before porting data.
+
+[Feature evidence](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/compatibility/compact-feature-matrix.json) · [Midnight disclosure reference](https://docs.midnight.network/compact/reference/explicit-disclosure)

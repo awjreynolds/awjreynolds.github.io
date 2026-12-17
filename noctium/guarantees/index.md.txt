@@ -1,0 +1,29 @@
+# Guarantees and limits
+
+Noctium is a research preview. Assess one operation at a time. A theorem checks the rule the author wrote. Independent reviewers still need to ask whether the rule captures the intended behaviour.
+
+## Source and compiled behaviour
+
+For [BoundedScalars.apply](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/BoundedScalars.lean), [soundness and completeness](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/BoundedScalarsOperation.lean) connect successful source execution with a satisfying assignment and the modelled ledger transition. The theorems require a matching byte certificate, bounded inputs and state, and agreement on the supplied streams. The reader must authenticate the actual ledger read.
+
+The [offline verifier test](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/bounded-scalars-proof-binding.md) accepts the statement for 510 and rejects the same proof against 509. Those two cases test the verifier. The theorem covers the inputs quantified in its statement. [Finalized operation identity](https://github.com/awjreynolds/noctium/issues/101) is a further step.
+
+## Financial correctness
+
+For a successful [confidential mint](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/ConfidentialTokenMintOperation.lean), the recipient credit equals the public supply increase under the stated balance, key and group assumptions. The [proof profile](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/proof-profiles.md) separates this rule from processor execution and caller composition. The packed execution theorem uses a Lean model. Check the [remaining implementation assumptions](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/mint-proof.md) before extending the conclusion to a running node.
+
+## Public observations
+
+The [PrivateClaim privacy theorem](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/PrivateClaimNativePrivacy.lean) compares two successful runs with matching public conditions. Its [observer](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/private-claim-native-privacy-proofs.md) covers the specified transcript and state. The theorem excludes failures, timing, host logs and proof bytes. A public result might still determine private values, as the [bounded sum](https://awjreynolds.github.io/noctium/proof/) illustrates.
+
+## Deployment identity
+
+The [historical claim audit](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/private-claim-deployment-audit.md) links a specific source revision, artifact and verifier to a finalized deployment. The receipt supports only its recorded operation. Rebuild and compare before applying the conclusion to a new revision.
+
+## What remains open
+
+- [General compiler preservation](https://github.com/awjreynolds/noctium/issues/97) beyond the proved fragments and operations.
+- [Independent application qualification](https://github.com/awjreynolds/noctium/issues/102) and [external security review](https://github.com/awjreynolds/noctium/issues/23).
+- [Device and settlement evidence](https://awjreynolds.github.io/noctium/clients/) for specific SDK paths.
+
+[Read the architecture](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/designs/architecture.md) · [Review an operation](https://awjreynolds.github.io/noctium/audit/)

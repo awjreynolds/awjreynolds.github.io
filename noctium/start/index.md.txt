@@ -1,0 +1,39 @@
+# Get started
+
+Build a Midnight contract from two private numbers and a public sum. You need Git and [elan](https://github.com/leanprover/elan#installation) for this exercise. No wallet or running chain is involved.
+
+## Build the compiler
+
+Use a trusted checkout. Lean runs code during elaboration. The [toolchain file](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/lean-toolchain) selects Lean 4.35.0. The commands pin the [reviewed snapshot](https://github.com/awjreynolds/noctium/pull/2666) so you follow the same example as this guide.
+
+```sh
+git clone https://github.com/awjreynolds/noctium.git
+cd noctium
+git switch --detach a512693f7eab0ebe29754322b93d6e1ead671c50
+lake build
+```
+
+## Check and compile
+
+Read [BoundedScalars.lean](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/BoundedScalars.lean). Its circuit checks the sum. Its contract reads the public ledger cell `total`, requires zero and writes the result.
+
+```sh
+lake exe noctium check examples/BoundedScalars.lean
+lake exe noctium compile examples/BoundedScalars.lean --output build/bounded
+ls build/bounded
+```
+
+You should see four files. Pick a fresh output path on repeat runs. If the toolchain differs, check `lean --version` inside the checkout. For an import error, finish `lake build` before retrying.
+
+| Output | Purpose |
+| --- | --- |
+| `boundedRelation.zkir` | Standalone circuit constraints |
+| `BoundedScalars.apply.zkir` | Contract call circuit |
+| `BoundedScalars.apply.impact.json` | Ledger operation plan |
+| `noctium.json` | Artifact manifest |
+
+[Compiler output reference](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/portable-artifacts.md) · [Compiler source](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/Noctium/Compiler.lean)
+
+## What did you establish?
+
+You built the contract. To check a mathematical claim, [write your first proof](https://awjreynolds.github.io/noctium/proof/). To compare source behaviour with a decoded operation, [replay the evidence](https://awjreynolds.github.io/noctium/audit/). A successful compile alone establishes neither result.

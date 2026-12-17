@@ -1,0 +1,23 @@
+# Contract examples
+
+Choose a rule you want to check. Each example links to its source and the evidence behind the rule.
+
+## A bounded sum
+
+[BoundedScalars.apply](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/BoundedScalars.lean) writes the sum of two unsigned bytes if the old total is zero. A zero sum leaves the cell at zero, so another call is possible. A positive write changes the next call's outcome. Compare the [source proof](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/BoundedScalarsVerification.lean) and [native replay cases](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/runtime/tests/bounded_scalars_replay.rs).
+
+## A grant paid once
+
+[EligibilityEscrow](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/EligibilityEscrow.lean) checks a credential and moves a locked amount into a public credit. After success the locked balance is zero. Read [release_once](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/EligibilityEscrow.lean) and the [replay guide](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/eligibility-escrow.md) for the hash assumptions, initial state and negative cases. The credit lives inside this contract.
+
+## A confidential token
+
+Start with the [token source](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/openzeppelin/ConfidentialToken.lean). Choose one question.
+
+- **Mint.** Does recipient credit increase by the same amount as public supply? [Mint operation](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/ConfidentialTokenMintOperation.lean) · [Assumptions and replay](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/mint-proof.md)
+- **Direct burn.** Does the encrypted debit match the public supply decrease? [Checked debit](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/ConfidentialTokenBurnChecked.lean) · [Native comparisons and limits](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/confidential-token.md)
+- **Repeated burns.** How do accepted debits accumulate? [History theorem](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/ConfidentialTokenBurnHistory.lean)
+
+## A private claim
+
+Use the [current authoring example](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/NoctiumPrivateClaim.lean) to study witness inputs and replay prevention. The [historical deployment audit](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/private-claim-deployment-audit.md) covers a separate [pinned example](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/PrivateClaim.lean). Changing the source requires fresh identity checks.
