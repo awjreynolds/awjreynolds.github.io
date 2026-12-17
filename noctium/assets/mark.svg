@@ -1,5 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-<path fill="#c4afff" d="M30 5a17.3 17.3 0 1 0 5 22A15.6 15.6 0 0 1 30 5Z"/>
-<path d="M7 20C-15 42 33 26 38 10c1-3-4-3-9-2" stroke="#d5c6ff" stroke-width="1.6" stroke-linecap="round"/>
-<path fill="#e0d6ff" d="M27 6q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -6 56 56" fill="none">
+  <title>Noctium</title>
+  <style>
+    .mark { stroke: #c4afff }
+    @media (prefers-color-scheme: light) {
+      @media (max-width: 24px) { .mark { stroke: #6339b3 } }
+    }
+  </style>
+  <g class="mark" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 42V2l32 40V2" stroke-width="3.5"/>
+    <path d="M0 22h9m32 0h9" stroke-width="2"/>
+    <circle cx="9" cy="2" r="3" stroke-width="2" fill="#130e24"/>
+    <circle cx="41" cy="42" r="3" stroke-width="2" fill="#130e24"/>
+  </g>
 </svg>
