@@ -12,7 +12,7 @@ Cite the exact theorem and one rejected native case.
 Identify any remaining assumptions. Do not change the specification.
 ```
 
-Compare the answer with the [contract](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/BoundedScalars.lean), [theorem](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/BoundedScalarsVerification.lean) and [replay cases](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/runtime/tests/bounded_scalars_replay.rs). A plausible explanation needs an executable check. Keep wallet credentials, private inputs and local evidence archives out of prompts.
+Compare the answer with the [contract](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/examples/BoundedScalars.lean), [theorem](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/proofs/BoundedScalarsVerification.lean) and [replay cases](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/runtime/tests/bounded_scalars_replay.rs). A plausible explanation needs an executable check. Keep wallet credentials, private inputs and local evidence archives out of prompts.
 
 ## Find the evidence
 
@@ -20,6 +20,6 @@ Each guide has a Markdown link. The site also provides a machine-readable index 
 
 ## Contribute
 
-Read the [contribution guide](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/CONTRIBUTING.md) and [issue workflow](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/agents/issue-tracker.md). Check for overlapping work and blockers before taking a task. Report the precise operation, target, command, expected rejection and remaining limits. A change to a proof obligation needs independent specification review.
+Read the [contribution guide](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/CONTRIBUTING.md) and [issue workflow](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/agents/issue-tracker.md). Check for overlapping work and blockers before taking a task. Report the precise operation, target, command, expected rejection and remaining limits. A change to a proof obligation needs independent specification review.
 
 [Roadmap](https://awjreynolds.github.io/noctium/roadmap/) · [Trust boundaries](https://awjreynolds.github.io/noctium/guarantees/)

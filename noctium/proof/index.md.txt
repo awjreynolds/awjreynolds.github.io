@@ -4,7 +4,7 @@ A contract checks that two private numbers add up to a public sum. Each number l
 
 ## Prove the maximum
 
-After [setup](https://awjreynolds.github.io/noctium/start/), save this code as [FirstProof.lean](https://awjreynolds.github.io/noctium/FirstProof.lean) in the checkout root. This small theorem uses Lean's standard library and the bounds from the [contract](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/BoundedScalars.lean).
+After [setup](https://awjreynolds.github.io/noctium/start/), save this code as [FirstProof.lean](https://awjreynolds.github.io/noctium/FirstProof.lean) in the checkout root. This small theorem uses Lean's standard library and the bounds from the [contract](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/examples/BoundedScalars.lean).
 
 ```lean
 import Std
@@ -30,9 +30,9 @@ Change 510 to 509 in the hypothesis. Leave the conclusion alone and run the comm
 
 This proof takes the sum equation as a premise. Where does the equation come from?
 
-1. [The source theorem](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/BoundedScalarsVerification.lean#L545-L550) characterises a successful call under the declared bounds. Success implies the equation and a previous total of zero.
-2. [Operation soundness](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/BoundedScalarsOperation.lean#L74-L90) obtains the same equation from a satisfying assignment when the byte certificate, input streams and bounds match.
-3. The arithmetic above then determines both inputs at 510. The public sum already carries this information. The [privacy policy](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/bounded-scalars-policy.md) compares successful calls with equal public inputs.
+1. [The source theorem](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/proofs/BoundedScalarsVerification.lean#L545-L550) characterises a successful call under the declared bounds. Success implies the equation and a previous total of zero.
+2. [Operation soundness](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/proofs/BoundedScalarsOperation.lean#L74-L90) obtains the same equation from a satisfying assignment when the byte certificate, input streams and bounds match.
+3. The arithmetic above then determines both inputs at 510. The public sum already carries this information. The [privacy policy](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/bounded-scalars-policy.md) compares successful calls with equal public inputs.
 
 The example counts **ordered** pairs. For sum `s` the first operand runs from `max(0, s − 255)` through `min(255, s)`. Subtract the endpoints and add one. The second operand equals `s` minus the first. Other public information might narrow the choices further.
 

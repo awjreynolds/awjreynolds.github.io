@@ -1,6 +1,6 @@
 # Language and privacy
 
-A circuit describes conditions a witness must satisfy. An entrypoint connects those conditions to public ledger reads, writes and return values. Follow both parts in [BoundedScalars](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/BoundedScalars.lean).
+A circuit describes conditions a witness must satisfy. An entrypoint connects those conditions to public ledger reads, writes and return values. Follow both parts in [BoundedScalars](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/examples/BoundedScalars.lean).
 
 ## Read a declaration
 
@@ -15,7 +15,7 @@ noctium_contract BoundedScalars where
 end
 ```
 
-The cell ranges from 0 through 510. The circuit supplies `result`. The entry writes the cell without committing a separate return. The [source specification](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/proofs/BoundedScalarsVerification.lean) describes the successful transition.
+The cell ranges from 0 through 510. The circuit supplies `result`. The entry writes the cell without committing a separate return. The [source specification](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/proofs/BoundedScalarsVerification.lean) describes the successful transition.
 
 ## Follow each value
 
@@ -27,10 +27,10 @@ The cell ranges from 0 through 510. The circuit supplies `result`. The entry wri
 | Ledger cell | Public state. A state change might reveal a private amount. |
 | Private wallet cell | Application storage. Review provider trust, pending updates and recovery separately. |
 
-[Visibility examples](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/README.md) · [Disclosure rules](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/disclosure.md) · [Private-state lifecycle](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/designs/private-state-lifecycle.md)
+[Visibility examples](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/examples/README.md) · [Disclosure rules](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/disclosure.md) · [Private-state lifecycle](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/designs/private-state-lifecycle.md)
 
 ## Review a release
 
-Inspect the [disclosure example](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/Disclosure.lean) and the [private counter](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/examples/PrivateStateCounter.lean). In the counter, a public successor and a known increment of one reveal the previous value. Ask which other observations, including failures and logs, a privacy claim excludes.
+Inspect the [disclosure example](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/examples/Disclosure.lean) and the [private counter](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/examples/PrivateStateCounter.lean). In the counter, a public successor and a known increment of one reveal the previous value. Ask which other observations, including failures and logs, a privacy claim excludes.
 
-[Typed witnesses](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/typed-witnesses.md) · [Generic types](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/generics.md) · [Fixed bytes](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/fixed-bytes.md) · [Language reference index](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/README.md)
+[Typed witnesses](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/typed-witnesses.md) · [Generic types](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/generics.md) · [Fixed bytes](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/fixed-bytes.md) · [Language reference index](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/README.md)
