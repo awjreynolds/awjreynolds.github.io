@@ -2,18 +2,24 @@
 
 Choose a host for the operation you want to reproduce. Check the version, device, artifact identity and proof parameters in each linked guide before using a result.
 
+## Node and Chrome on Linux
+
+The [Linux qualification run](https://github.com/awjreynolds/noctium/actions/runs/50380839573) passed on 18 December 2026. Node and Chrome each used two fresh development ledgers. One tested normal submission. The other tested recovery after a dropped acknowledgement.
+
+Follow the [TypeScript SDK replay guide](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/typescript-sdk-replay.md) to reproduce the checks. The [Big Bang 10 handoff](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/big-bang-10-handoff.md) records the development policy and 43 open strict findings. Production approval remains open.
+
 ## Prepare a native call
 
-Start with the [native toolchain](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-toolchain.md) and [artifact roles](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/portable-artifacts.md). Follow the [Rust client](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-client.md) through preparation, proof generation and submission in an isolated development environment. For another language, review the [C and C++ ABI](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-client-abi.md). A locally checked proof alone gives no evidence of ledger finalization.
+Start with the [native toolchain](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-toolchain.md) and [artifact roles](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/portable-artifacts.md). Follow the [Rust client](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-client.md) through preparation, proof generation and submission in an isolated development environment. For another language, review the [C and C++ ABI](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-client-abi.md). A locally checked proof alone gives no evidence of ledger finalization.
 
 ## Choose a client
 
 | Host | Evidence and limits |
 | --- | --- |
-| Rust | [Native proof API](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-proof-api.md) and [client replay](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/native-client.md). Check the specific target and receipt. |
-| Browser | [TypeScript and WebAssembly guide](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/web-witness-sdk.md). Separate worker proof checks from the [recorded localnet run](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/web-localnet-receipt.json). |
-| Swift | [Swift SDK](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/swift-witness-sdk.md) and [K7 comparison](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/rust-swift-k7-statement-receipt.json). Use the stated host and profile. |
-| Android | [Kotlin SDK](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/android-witness-sdk.md) and [Android/Rust comparison](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/android-rust-k7-replay-1663.md). The [qualification](https://github.com/awjreynolds/noctium/blob/a512693f7eab0ebe29754322b93d6e1ead671c50/docs/development/android-1598-qualification.md) covers an ARM64 emulator. A physical device and finalized claim still need evidence. |
+| Rust | [Native proof API](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-proof-api.md) and [client replay](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-client.md). Check the specific target and receipt. |
+| Browser | [TypeScript and WebAssembly guide](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/web-witness-sdk.md). Separate worker proof checks from the [recorded localnet run](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/web-localnet-receipt.json). |
+| Swift | [Swift SDK](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/swift-witness-sdk.md) and [K7 comparison](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/rust-swift-k7-statement-receipt.json). Use the stated host and profile. |
+| Android | [Kotlin SDK](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/android-witness-sdk.md) and [Android/Rust comparison](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/android-rust-k7-replay-1663.md). The [qualification](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/android-1598-qualification.md) covers an ARM64 emulator. A physical device and finalized claim still need evidence. |
 
 ## Before relying on a receipt
 

@@ -1,7 +1,8 @@
 # Noctium
 
-Research preview. Evidence baseline a512693f7eab0ebe29754322b93d6e1ead671c50. Each claim has a limited scope. Start with guarantees and limits.
+Research preview. Evidence baseline 9fb2919c98a319830400022305c3f34a81fdb020. Each claim has a limited scope. Start with guarantees and limits.
 
+- [Big Bang 10 Linux SDK qualification](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/big-bang-10-handoff.md) covers Node and Chrome on four development ledgers. Release approval remains open.
 - [Get started](https://awjreynolds.github.io/noctium/start/index.md.txt)
 - [Your first proof](https://awjreynolds.github.io/noctium/proof/index.md.txt)
 - [Contract examples](https://awjreynolds.github.io/noctium/examples/index.md.txt)
