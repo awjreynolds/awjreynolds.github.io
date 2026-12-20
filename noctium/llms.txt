@@ -1,8 +1,10 @@
 # Noctium
 
-Research preview. Evidence baseline 9fb2919c98a319830400022305c3f34a81fdb020. Each claim has a limited scope. Start with guarantees and limits.
+Research preview. Evidence baseline 28361bcceb9dd8cb9e77f92d4866898a8c89cb5b. Each claim has a limited scope. Start with guarantees and limits.
 
-- [Big Bang 10 Linux SDK qualification](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/big-bang-10-handoff.md) covers Node and Chrome on four development ledgers. Release approval remains open.
+- [Big Bang 11](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/big-bang-11-handoff.md) covers typed results and transaction recovery after a lost acknowledgement.
+- [Big Bang 12](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/big-bang-12-handoff.md) covers signed verifier replacement and locking at one address with Rust and Node on macOS.
+- [Both Linux qualifications](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/typescript-sdk-replay.md#linux-qualification-results) passed on 20 December 2026. Each tested a claim on four development ledgers across Node and Chrome. The strict release policy still has 24 open checks.
 - [Get started](https://awjreynolds.github.io/noctium/start/index.md.txt)
 - [Your first proof](https://awjreynolds.github.io/noctium/proof/index.md.txt)
 - [Contract examples](https://awjreynolds.github.io/noctium/examples/index.md.txt)

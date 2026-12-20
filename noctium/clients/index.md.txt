@@ -4,22 +4,34 @@ Choose a host for the operation you want to reproduce. Check the version, device
 
 ## Node and Chrome on Linux
 
-The [Linux qualification run](https://github.com/awjreynolds/noctium/actions/runs/50380839573) passed on 18 December 2026. Node and Chrome each used two fresh development ledgers. One tested normal submission. The other tested recovery after a dropped acknowledgement.
+Use the same typed `ScalarWitness.claim` application on Node and Chrome. Lean generates the client types and codecs. If a worker exits before you receive the reply, keep the original attempt ID. A new worker checks the finalized receipt and recovers the private state without submitting a second transaction.
 
-Follow the [TypeScript SDK replay guide](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/typescript-sdk-replay.md) to reproduce the checks. The [Big Bang 10 handoff](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/big-bang-10-handoff.md) records the development policy and 43 open strict findings. Production approval remains open.
+Both Linux runs passed on 20 December 2026. [Big Bang 11](https://github.com/awjreynolds/noctium/actions/runs/50648863712) and [Big Bang 12](https://github.com/awjreynolds/noctium/actions/runs/50648926520) each used four fresh development ledgers. Each host tested normal submission on one ledger and recovery after a dropped acknowledgement on another. Follow the [TypeScript replay guide](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/typescript-sdk-replay.md#linux-qualification-results) to reproduce the checks.
+
+## Read a typed result
+
+For a spent-key map, `state.spent.get(key)` distinguishes an absent key from a stored false value. The [binding example](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/typescript-sdk-replay.md#reading-a-spent-key) shows the generated interface. Separate [local comparisons](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/big-bang-11-handoff.md) checked 589,824 readback cases across six SDK operations.
+
+## Upgrade a contract at the same address
+
+Rust prepares, funds and signs the verifier replacement. A Node worker submits the signed transaction once. After a lost acknowledgement, a fresh worker verifies the original transaction and commits its private state. Reopening the committed record performs no extra write.
+
+The [installed SDK replay](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/sdk-staged-upgrade-prepared.json) followed five transactions from deployment through locking. The saved value stayed at 14 through replacement, rose to 15 on the next call and stayed at 15 after the lock. See [how to reproduce the upgrade](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/big-bang-12-handoff.md#prepared-maintenance-submission).
+
+This maintenance test ran on a development ledger on macOS with compatible storage layouts. Browser maintenance and storage migration remain open. The Linux runs above cover the claim workflow.
 
 ## Prepare a native call
 
-Start with the [native toolchain](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-toolchain.md) and [artifact roles](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/portable-artifacts.md). Follow the [Rust client](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-client.md) through preparation, proof generation and submission in an isolated development environment. For another language, review the [C and C++ ABI](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-client-abi.md). A locally checked proof alone gives no evidence of ledger finalization.
+Start with the [native toolchain](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/native-toolchain.md) and [artifact roles](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/portable-artifacts.md). Follow the [Rust client](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/native-client.md) through preparation, proof generation and submission in an isolated development environment. For another language, review the [C and C++ ABI](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/native-client-abi.md). A locally checked proof alone gives no evidence of ledger finalization.
 
 ## Choose a client
 
 | Host | Evidence and limits |
 | --- | --- |
-| Rust | [Native proof API](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-proof-api.md) and [client replay](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/native-client.md). Check the specific target and receipt. |
-| Browser | [TypeScript and WebAssembly guide](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/web-witness-sdk.md). Separate worker proof checks from the [recorded localnet run](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/web-localnet-receipt.json). |
-| Swift | [Swift SDK](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/swift-witness-sdk.md) and [K7 comparison](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/rust-swift-k7-statement-receipt.json). Use the stated host and profile. |
-| Android | [Kotlin SDK](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/android-witness-sdk.md) and [Android/Rust comparison](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/android-rust-k7-replay-1663.md). The [qualification](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/android-1598-qualification.md) covers an ARM64 emulator. A physical device and finalized claim still need evidence. |
+| Rust | [Native proof API](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/native-proof-api.md) and [client replay](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/native-client.md). Check the specific target and receipt. |
+| Browser | [TypeScript and WebAssembly guide](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/web-witness-sdk.md). Separate worker proof checks from the [recorded localnet run](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/web-localnet-receipt.json). |
+| Swift | [Swift SDK](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/swift-witness-sdk.md) and [K7 comparison](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/rust-swift-k7-statement-receipt.json). Use the stated host and profile. |
+| Android | [Kotlin SDK](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/android-witness-sdk.md) and [Android/Rust comparison](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/android-rust-k7-replay-1663.md). The [qualification](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/android-1598-qualification.md) covers an ARM64 emulator. A physical device and finalized claim still need evidence. |
 
 ## Before relying on a receipt
 
