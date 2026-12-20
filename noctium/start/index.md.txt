@@ -4,18 +4,18 @@ Build a Midnight contract from two private numbers and a public sum. You need Gi
 
 ## Build the compiler
 
-Use a trusted checkout. Lean runs code during elaboration. The [toolchain file](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/lean-toolchain) selects Lean 4.35.0. The commands pin the [reviewed snapshot](https://github.com/awjreynolds/noctium/tree/9fb2919c98a319830400022305c3f34a81fdb020) so you follow the same example as this guide.
+Use a trusted checkout. Lean runs code during elaboration. The [toolchain file](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/lean-toolchain) selects Lean 4.35.0. The commands pin the [reviewed snapshot](https://github.com/awjreynolds/noctium/tree/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b) so you follow the same example as this guide.
 
 ```sh
 git clone https://github.com/awjreynolds/noctium.git
 cd noctium
-git switch --detach 9fb2919c98a319830400022305c3f34a81fdb020
+git switch --detach 28361bcceb9dd8cb9e77f92d4866898a8c89cb5b
 lake build
 ```
 
 ## Check and compile
 
-Read [BoundedScalars.lean](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/examples/BoundedScalars.lean). Its circuit checks the sum. Its contract reads the public ledger cell `total`, requires zero and writes the result.
+Read [BoundedScalars.lean](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/examples/BoundedScalars.lean). Its circuit checks the sum. Its contract reads the public ledger cell `total`, requires zero and writes the result.
 
 ```sh
 lake exe noctium check examples/BoundedScalars.lean
@@ -32,7 +32,7 @@ You should see four files. Pick a fresh output path on repeat runs. If the toolc
 | `BoundedScalars.apply.impact.json` | Ledger operation plan |
 | `noctium.json` | Artifact manifest |
 
-[Compiler output reference](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/docs/development/portable-artifacts.md) · [Compiler source](https://github.com/awjreynolds/noctium/blob/9fb2919c98a319830400022305c3f34a81fdb020/Noctium/Compiler.lean)
+[Compiler output reference](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/docs/development/portable-artifacts.md) · [Compiler source](https://github.com/awjreynolds/noctium/blob/28361bcceb9dd8cb9e77f92d4866898a8c89cb5b/Noctium/Compiler.lean)
 
 ## What did you establish?
 
